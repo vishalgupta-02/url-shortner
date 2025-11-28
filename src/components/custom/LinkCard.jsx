@@ -1,0 +1,72 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import Button from "../ui/button";
+import { Copy, Trash, Download } from "lucide-react";
+import useFetch from "../../hooks/useFetch";
+import { deleteUrl } from "../../db/apiUrls";
+import { PulseLoader } from "react-spinners";
+
+const LinkCard = ({ url, fetchUrls }) => {
+  const handleDownload = () => {
+    const imageUrl = url?.qr;
+    const fileName = url?.title;
+
+    const anchor = document.createElement("a");
+    anchor.href = imageUrl;
+    anchor.download = fileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  };
+
+  const { loading: loadingDelete, fn: deleteFn } = useFetch(deleteUrl, url?.id);
+
+  return (
+    <div className="flex flex-col md:flex-row gap-5 border p-4 bg-gray-900 rounded-lg">
+      <img
+        src={url?.qr}
+        alt="QR-Code"
+        className="h-32 w-32 p-2 object-contain ring ring-blue-500 self-start"
+      />
+      <Link to={`/link/${url?.id}`} className="flex flex-1 flex-col">
+        <span className="text-3xl font-extrabold hover:underline cursor-pointer">
+          {url?.title}
+        </span>
+        <span className="text-2xl text-blue-500 font-bold hover:underline cursor-pointer">
+          http://capsule.in/{url?.custom_url ? url?.custom_url : url?.short_url}
+        </span>
+        <span className="flex items-center gap-1 hover:underline cursor-pointer">
+          {url?.original_url}
+        </span>
+        <span className="flex items-end font-light text-sm flex-1">
+          Created At: {new Date(url?.created_at).toLocaleDateString()}
+        </span>
+      </Link>
+      <div className="flex gap-2">
+        <Button
+          variant="ghost"
+          onClick={() =>
+            navigator.clipboard.writeText(
+              `http://capsule.in/${
+                url?.custom_url ? url?.custom_url : url?.short_url
+              }`
+            )
+          }
+        >
+          <Copy />
+        </Button>
+        <Button onClick={handleDownload} variant="ghost">
+          <Download />
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={() => deleteFn().then(() => fetchUrls())}
+        >
+          {loadingDelete ? <PulseLoader size={5} color="white" /> : <Trash />}
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default LinkCard;
