@@ -1,16 +1,55 @@
-# React + Vite
+# CapSule - URL Shortener
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Capsule - A simple and efficient URL shortening service that converts long URLs into short, shareable links.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Generate short URLs from long URLs
+- Redirect short URLs to original destinations
+- Track URL analytics
+- Custom short codes support
+- Simple REST API
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+git clone https://github.com/vishalgupta-02/url-shortner.git
+cd url-shortner
+npm install
+```
 
-## Expanding the ESLint configuration
+## Usage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm start
+```
+
+The service will be available at `http://localhost:3000`
+
+## API Endpoints (AI generated - Check the Code for better clarity)
+
+- `POST /api/shorten` - Create a short URL
+- `GET /:shortCode` - Redirect to original URL
+- `GET /api/stats/:shortCode` - Get URL statistics
+
+## Example
+
+```bash
+curl -X POST http://localhost:3000/api/shorten \
+    -H "Content-Type: application/json" \
+    -d '{"url":"https://example.com/very/long/url"}'
+```
+
+## Technologies
+
+- React + Vite
+- Tailwind CSS
+- Yup for Vaildation
+- ShadCN
+- Node.js
+- Express
+- MongoDB (or your database)
+
+## License
+
+MIT
